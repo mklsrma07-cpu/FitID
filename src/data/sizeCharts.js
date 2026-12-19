@@ -9,7 +9,7 @@ export const WOMEN_BRANDS = [
     origin: 'Spain',
     styleTag: 'European Slim & Tailored',
     fitTendency: 'Runs 0.5 size small. Tailored through bust and waist; size up if curvy.',
-    website: 'zara.com',
+    website: 'zara.com/in',
     sizes: {
       XXS: { bust: [78, 81], waist: [58, 61], hips: [86, 89], height: [158, 166] },
       XS:  { bust: [82, 85], waist: [62, 65], hips: [90, 93], height: [160, 168] },
@@ -35,7 +35,7 @@ export const WOMEN_BRANDS = [
     origin: 'Sweden',
     styleTag: 'Scandinavian Standard',
     fitTendency: 'True to size with generous bust allowance. Divided line runs 0.5 size smaller.',
-    website: 'hm.com',
+    website: 'www2.hm.com/en_in',
     sizes: {
       XXS: { bust: [75, 78], waist: [59, 62], hips: [83, 86], height: [158, 166] },
       XS:  { bust: [79, 82], waist: [63, 66], hips: [87, 90], height: [160, 168] },
@@ -61,7 +61,7 @@ export const WOMEN_BRANDS = [
     origin: 'Japan',
     styleTag: 'Clean Minimalist Cut',
     fitTendency: 'Straight torso cut with slightly shorter sleeve length. Snug around the bust.',
-    website: 'uniqlo.com',
+    website: 'uniqlo.com/in',
     sizes: {
       XXS: { bust: [74, 77], waist: [56, 59], hips: [80, 83], height: [153, 160] },
       XS:  { bust: [78, 82], waist: [60, 63], hips: [84, 87], height: [155, 163] },
@@ -87,7 +87,7 @@ export const WOMEN_BRANDS = [
     origin: 'Spain',
     styleTag: 'Mediterranean Chic',
     fitTendency: 'Fitted through high waist and bust. Tailored European drape; size up for comfort.',
-    website: 'mango.com',
+    website: 'myntra.com/mango-tshirts-women',
     sizes: {
       XXS: { bust: [77, 80], waist: [58, 61], hips: [85, 88], height: [160, 168] },
       XS:  { bust: [81, 84], waist: [62, 65], hips: [89, 92], height: [162, 170] },
@@ -113,7 +113,7 @@ export const WOMEN_BRANDS = [
     origin: 'USA',
     styleTag: 'Authentic Denim Heritage',
     fitTendency: 'Curved hip design in denim; tops run relaxed American standard.',
-    website: 'levi.com',
+    website: 'levi.in',
     sizes: {
       XXS: { bust: [75, 78], waist: [55, 58], hips: [85, 88], height: [160, 168] },
       XS:  { bust: [79, 84], waist: [59, 64], hips: [89, 92], height: [162, 170] },
@@ -142,7 +142,7 @@ export const WOMEN_BRANDS = [
     origin: 'UK',
     styleTag: 'Youth Fast-Fashion',
     fitTendency: 'Fitted stretch silhouettes. Cropped cuts sit high; size up for length.',
-    website: 'urbanic.com',
+    website: 'myntra.com/urbanic-tshirts',
     sizes: {
       XXS: { bust: [78, 81], waist: [58, 61], hips: [84, 87], height: [158, 166] },
       XS:  { bust: [82, 85], waist: [62, 65], hips: [88, 91], height: [160, 168] },
@@ -168,7 +168,7 @@ export const WOMEN_BRANDS = [
     origin: 'UK',
     styleTag: 'Contemporary London Trend',
     fitTendency: 'Standard UK sizing. Fitted through bodice; size up for relaxed streetwear.',
-    website: 'asos.com',
+    website: 'ajio.com/b/asos',
     sizes: {
       XXS: { bust: [76, 80], waist: [58, 62], hips: [84, 88], height: [160, 168] },
       XS:  { bust: [81, 85], waist: [63, 67], hips: [89, 93], height: [162, 170] },
@@ -221,7 +221,7 @@ export const MEN_BRANDS = [
     origin: 'Spain',
     styleTag: 'European Slim Cut',
     fitTendency: 'Runs 0.5 size smaller. Narrow shoulders & slim torso.',
-    website: 'zara.com',
+    website: 'zara.com/in',
     sizes: {
       XS: { chest: [84, 88], waist: [70, 74], shoulder: [40, 42], height: [165, 172] },
       S:  { chest: [89, 93], waist: [75, 79], shoulder: [42, 44], height: [168, 175] },
@@ -246,7 +246,7 @@ export const MEN_BRANDS = [
     origin: 'Sweden',
     styleTag: 'Contemporary Regular',
     fitTendency: 'True to size with standard Scandinavian proportions.',
-    website: 'hm.com',
+    website: 'www2.hm.com/en_in',
     sizes: {
       XS: { chest: [86, 90], waist: [72, 76], shoulder: [41, 43], height: [165, 172] },
       S:  { chest: [91, 95], waist: [77, 81], shoulder: [43, 45], height: [170, 177] },
@@ -271,7 +271,7 @@ export const MEN_BRANDS = [
     origin: 'Japan',
     styleTag: 'Clean Minimalist Cut',
     fitTendency: 'Generous chest boxiness with slightly shorter sleeve length.',
-    website: 'uniqlo.com',
+    website: 'uniqlo.com/in',
     sizes: {
       XS: { chest: [82, 88], waist: [68, 74], shoulder: [41, 43], height: [160, 168] },
       S:  { chest: [88, 94], waist: [74, 80], shoulder: [43, 45], height: [165, 173] },
@@ -296,7 +296,7 @@ export const MEN_BRANDS = [
     origin: 'USA',
     styleTag: 'American Heritage Standard',
     fitTendency: 'Generous American cut. Roomy chest and straight torso.',
-    website: 'levi.com',
+    website: 'levi.in',
     sizes: {
       XS: { chest: [88, 92], waist: [72, 76], shoulder: [42, 44], height: [168, 175] },
       S:  { chest: [93, 98], waist: [77, 82], shoulder: [44, 46], height: [172, 178] },
@@ -346,7 +346,7 @@ export const MEN_BRANDS = [
     origin: 'India',
     styleTag: 'Tailored Fast-Fashion Slim',
     fitTendency: 'Fitted cut across chest and biceps; size up for relaxed comfort.',
-    website: 'snitch.co.in',
+    website: 'snitch.com',
     sizes: {
       XS: { chest: [83, 87], waist: [69, 73], shoulder: [39, 41], height: [163, 170] },
       S:  { chest: [88, 92], waist: [74, 78], shoulder: [41, 43], height: [167, 174] },
@@ -371,7 +371,7 @@ export const MEN_BRANDS = [
     origin: 'USA',
     styleTag: 'Performance Athletic',
     fitTendency: 'Standard athletic fit with ergonomic taper and shoulder freedom.',
-    website: 'nike.com',
+    website: 'nike.com/in',
     sizes: {
       XS: { chest: [85, 90], waist: [70, 75], shoulder: [41, 43], height: [165, 173] },
       S:  { chest: [91, 96], waist: [76, 81], shoulder: [43, 45], height: [170, 178] },
@@ -396,7 +396,7 @@ export const MEN_BRANDS = [
     origin: 'UK',
     styleTag: 'British Modern Standard',
     fitTendency: 'Designed to fit true to chest; sleeves cut on the longer side.',
-    website: 'asos.com',
+    website: 'ajio.com/b/asos',
     sizes: {
       XS: { chest: [85, 90], waist: [71, 76], shoulder: [41, 43], height: [165, 173] },
       S:  { chest: [91, 96], waist: [76, 81], shoulder: [43, 45], height: [170, 177] },

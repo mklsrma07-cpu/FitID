@@ -5,7 +5,7 @@ import HeroScreen from './components/HeroScreen';
 import MeasurementForm from './components/MeasurementForm';
 import MatchingEngineScreen from './components/MatchingEngineScreen';
 import ResultsScreen from './components/ResultsScreen';
-import ProductDemoScreen from './components/ProductDemoScreen';
+import ShopPicksScreen from './components/ShopPicksScreen';
 import ShareProfileModal from './components/ShareProfileModal';
 import {
   DEFAULT_WOMEN_PROFILE,
@@ -28,6 +28,7 @@ export default function App() {
     return localStorage.getItem('fitid_user_profile') ? 'results' : 'hero';
   });
 
+  const [selectedShopBrandId, setSelectedShopBrandId] = useState(null);
   const [isShareOpen, setIsShareOpen] = useState(false);
 
   // Always jump cleanly to top when switching screens (especially vital on mobile)
@@ -48,10 +49,16 @@ export default function App() {
     setCurrentScreen('engine');
   };
 
+  const handleOpenShop = (brandId = null) => {
+    setSelectedShopBrandId(brandId);
+    setCurrentScreen('shop');
+  };
+
   const handleSwitchGender = () => {
     const nextGender = profile.gender === 'women' ? 'men' : 'women';
     const nextProfile = nextGender === 'women' ? DEFAULT_WOMEN_PROFILE : DEFAULT_MEN_PROFILE;
     setProfile(nextProfile);
+    setSelectedShopBrandId(null);
     if (hasSavedProfile) {
       saveProfile(nextProfile);
     }
@@ -86,6 +93,7 @@ export default function App() {
       localStorage.removeItem('fitid_user_profile');
       setHasSavedProfile(false);
       setProfile(DEFAULT_WOMEN_PROFILE);
+      setSelectedShopBrandId(null);
       setCurrentScreen('hero');
     }
   };
@@ -98,7 +106,10 @@ export default function App() {
       {/* Universal Top Header */}
       <Header
         currentScreen={currentScreen}
-        onNavigate={(screen) => setCurrentScreen(screen)}
+        onNavigate={(screen) => {
+          if (screen === 'shop') setSelectedShopBrandId(null);
+          setCurrentScreen(screen);
+        }}
         hasProfile={hasSavedProfile}
         profile={profile}
         onReset={handleReset}
@@ -138,16 +149,17 @@ export default function App() {
             profile={profile}
             matchedBrands={matchedBrands}
             onEditProfile={() => setCurrentScreen('measure')}
-            onGoToDemo={() => setCurrentScreen('demo')}
+            onOpenShop={handleOpenShop}
             onOpenShare={() => setIsShareOpen(true)}
             onSwitchGender={handleSwitchGender}
           />
         )}
 
-        {currentScreen === 'demo' && (
-          <ProductDemoScreen
-            key={`demo-${profile.gender}`}
+        {currentScreen === 'shop' && (
+          <ShopPicksScreen
+            key={`shop-${profile.gender}-${selectedShopBrandId || 'default'}`}
             profile={profile}
+            initialBrandId={selectedShopBrandId}
             onBackToResults={() => setCurrentScreen('results')}
             onEditProfile={() => setCurrentScreen('measure')}
           />
@@ -162,7 +174,7 @@ export default function App() {
         matchedBrands={matchedBrands}
       />
 
-      {/* Minimal Tinted Footer */}
+      {/* Footer */}
       <footer
         className="border-t py-6 px-4 sm:px-6 text-center text-xs font-mono tracking-wider"
         style={{
@@ -175,16 +187,16 @@ export default function App() {
           <div className="flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: 'var(--accent-emerald)' }} />
             <span className="font-bold uppercase text-[11px]" style={{ color: 'var(--text-secondary)' }}>
-              FITID UNIVERSAL ENGINE • WOMEN &amp; MEN
+              FITID INDIA • WOMEN &amp; MEN
             </span>
           </div>
 
           <div className="text-[10px] sm:text-[11px]">
-            ZARA • MANGO • H&amp;M • UNIQLO • LEVI&apos;S • URBANIC • ASOS • BEWAKOOF • SNITCH
+            ZARA • MANGO • H&amp;M • UNIQLO • LEVI&apos;S • URBANIC • AJIO • BEWAKOOF • SNITCH • NIKE
           </div>
 
           <div className="text-[10px] sm:text-[11px]" style={{ color: 'var(--accent-1)' }}>
-            OFFICIAL BRAND DATASETS
+            INDIAN STORE LINKS (₹ INR)
           </div>
         </div>
       </footer>

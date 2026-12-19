@@ -59,16 +59,19 @@ export default function Header({
                   color: 'var(--accent-1)'
                 }}
               >
-                PRO
+                INDIA
               </span>
             </div>
-            <p className="text-[9px] tracking-wider uppercase font-medium hidden sm:block whitespace-nowrap" style={{ color: 'var(--text-muted)' }}>
+            <p
+              className="text-[9px] tracking-wider uppercase font-medium hidden sm:block whitespace-nowrap"
+              style={{ color: 'var(--text-muted)' }}
+            >
               UNIVERSAL SIZE PROFILE
             </p>
           </div>
         </button>
 
-        {/* Right controls — carefully sized so NOTHING clips even at 360px width */}
+        {/* Right controls — fits cleanly even at 360px width */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 shrink-0">
           {/* Gender pill toggle */}
           <button
@@ -119,7 +122,7 @@ export default function Header({
               {[
                 { id: 'measure', label: 'EDIT' },
                 { id: 'results', label: 'SIZES' },
-                { id: 'demo', label: 'DEMO' }
+                { id: 'shop', label: 'SHOP' }
               ].map((item) => {
                 const active = currentScreen === item.id;
                 return (

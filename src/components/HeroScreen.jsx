@@ -49,7 +49,7 @@ export default function HeroScreen({ profile, onStart, hasSavedProfile, onQuickD
           style={{ color: 'var(--text-secondary)' }}
         >
           <Sparkles className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-1)' }} />
-          <span>WOMEN &amp; MEN SIZING ENGINES • ZERO GUESSWORK</span>
+          <span>INDIA&apos;S WOMEN &amp; MEN SIZING ENGINE • ₹ INR</span>
         </div>
 
         {/* Interactive theme preview switcher on Hero */}
@@ -97,7 +97,7 @@ export default function HeroScreen({ profile, onStart, hasSavedProfile, onQuickD
           className="text-xs sm:text-sm font-mono tracking-widest uppercase"
           style={{ color: 'var(--text-secondary)' }}
         >
-          ONE PROFILE. ALL BRANDS. ZERO RETURNS.
+          ONE PROFILE. EVERY INDIAN STORE. DIRECT BUY LINKS.
         </motion.p>
       </div>
 
@@ -179,7 +179,7 @@ export default function HeroScreen({ profile, onStart, hasSavedProfile, onQuickD
                 SIZE PROFILE
               </h3>
               <p className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
-                Sourced from official online brand datasets
+                Sourced from official Indian store size charts
               </p>
             </div>
 

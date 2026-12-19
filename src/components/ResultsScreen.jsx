@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import TShirtIcon, { WomensTopIcon, DressIcon, PantsIcon, CheckAccentIcon } from './Icons';
-import { Search, ChevronDown, ChevronUp, ArrowRight, Share2 } from 'lucide-react';
+import { Search, ChevronDown, ChevronUp, ArrowRight, Share2, ExternalLink } from 'lucide-react';
+import { getProductPick } from '../data/productPicks';
 
 export default function ResultsScreen({
   profile,
   matchedBrands,
   onEditProfile,
-  onGoToDemo,
+  onOpenShop,
   onOpenShare,
   onSwitchGender
 }) {
@@ -60,7 +61,7 @@ export default function ResultsScreen({
         </motion.h2>
 
         <p className="text-xs sm:text-sm font-mono tracking-wider uppercase max-w-lg mx-auto" style={{ color: 'var(--text-secondary)' }}>
-          OFFICIAL ONLINE BRAND DATASETS MATCHED TO YOUR BIOMETRICS.
+          OFFICIAL INDIAN BRAND CHARTS MATCHED TO YOUR BIOMETRICS. TAP ANY BRAND TO BUY.
         </p>
       </div>
 
@@ -202,6 +203,7 @@ export default function ResultsScreen({
         {filteredBrands.map((brand, idx) => {
           const isExpanded = expandedBrand === brand.brandId;
           const displaySize = activeCategory === 'bottoms' ? brand.bottomSize : brand.topSize;
+          const pick = getProductPick(brand.brandId, profile.fitPreference);
 
           return (
             <motion.div
@@ -402,6 +404,56 @@ export default function ResultsScreen({
                         </div>
                       </div>
                     </div>
+
+                    {/* Direct Indian Store Buy Recommendation Strip */}
+                    {pick && (
+                      <div
+                        className="mx-4 sm:mx-5 mb-4 sm:mb-5 p-3.5 rounded-[12px] flex flex-col sm:flex-row sm:items-center justify-between gap-3 border"
+                        style={{
+                          background: 'var(--accent-gradient-soft)',
+                          borderColor: 'var(--chip-active-border)'
+                        }}
+                      >
+                        <div className="min-w-0">
+                          <div className="text-[10px] font-mono uppercase tracking-widest font-semibold" style={{ color: 'var(--accent-1)' }}>
+                            BEST PICK FOR YOU • {pick.priceDisplay}
+                          </div>
+                          <div className="text-sm font-bold text-white truncate">
+                            {pick.productName}
+                          </div>
+                          <div className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                            Order size <strong className="text-white">{brand.topSize}</strong> on {pick.storeName}
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-2 shrink-0">
+                          <a
+                            href={pick.buyUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="h-9 px-3.5 rounded-[9px] fitid-btn-primary text-[11px] font-extrabold uppercase tracking-wider flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                          >
+                            <span>BUY ON {pick.storeName.split(' ')[0].toUpperCase()}</span>
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onOpenShop?.(brand.brandId);
+                            }}
+                            className="h-9 px-3 rounded-[9px] border text-[10px] font-mono font-bold uppercase tracking-wider text-white hover:brightness-125 transition-all cursor-pointer whitespace-nowrap"
+                            style={{
+                              background: 'var(--bg-inset)',
+                              borderColor: 'var(--border-subtle)'
+                            }}
+                          >
+                            DETAILS
+                          </button>
+                        </div>
+                      </div>
+                    )}
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -425,22 +477,22 @@ export default function ResultsScreen({
             color: 'var(--accent-1)'
           }}
         >
-          E-COMMERCE INTEGRATION PREVIEW
+          CURATED INDIA STORE PICKS • ₹ INR
         </div>
 
         <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-white">
-          SEE FITID ON A <span className="fitid-gradient-text">PRODUCT PAGE</span>
+          SHOP TEES THAT <span className="fitid-gradient-text">ACTUALLY FIT</span>
         </h3>
 
         <p className="text-xs font-mono uppercase max-w-sm mx-auto" style={{ color: 'var(--text-secondary)' }}>
-          EXPERIENCE HOW SIZES AUTO-RESOLVE DYNAMICALLY IN ONLINE SHOPPING CARTS.
+          GO DIRECTLY TO ZARA, H&amp;M, UNIQLO, MYNTRA, LEVI&apos;S, AJIO, BEWAKOOF &amp; SNITCH INDIA.
         </p>
 
         <button
-          onClick={onGoToDemo}
+          onClick={() => onOpenShop?.(null)}
           className="w-full h-14 rounded-[14px] fitid-btn-primary font-extrabold uppercase tracking-wider text-xs sm:text-sm flex items-center justify-center gap-3 cursor-pointer"
         >
-          <span>OPEN PRODUCT DEMO</span>
+          <span>VIEW RECOMMENDED PICKS</span>
           <ArrowRight className="w-4 h-4 stroke-[2.5]" />
         </button>
       </motion.div>

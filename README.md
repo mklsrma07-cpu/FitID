@@ -29,7 +29,7 @@ FitID is a mobile-first web app built with **React, Vite, Tailwind CSS, and Fram
   - **NIKE** (Performance Athletic)
 - **Precision Vector Topology**: Interactive line-art body silhouettes that dynamically highlight the active measurement zone in real-time.
 - **Size Matching Engine**: Real-time multi-brand tolerance algorithm calibrating bust/chest, waist, and hip ratios with fit preference adjustments (**Fitted / Slim**, **Regular**, **Relaxed**).
-- **Live E-Commerce Demo**: Interactive product card with real-time brand switching and auto-highlighted size recommendation bar.
+- **India Store Product Picks (₹ INR)**: No fake simulations — every brand links straight to its real Indian storefront (**Zara India, H&M India, Uniqlo India, Mango on Myntra, Levi's India, Urbanic on Myntra, ASOS DESIGN on AJIO, Bewakoof, Snitch, Nike India**) with curated tee suggestions, typical INR pricing, personalized fit notes, and direct buy links.
 - **Digital Pass & Storage**: Stores profile locally via `localStorage` with a shareable digital pass modal.
 
 ---
