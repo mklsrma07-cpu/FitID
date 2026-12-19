@@ -3,9 +3,9 @@ import { motion } from 'framer-motion';
 import { CheckAccentIcon } from './Icons';
 import { RotateCcw } from 'lucide-react';
 
-export default function Header({ 
-  currentScreen, 
-  onNavigate, 
+export default function Header({
+  currentScreen,
+  onNavigate,
   hasProfile,
   profile,
   onReset,
@@ -14,53 +14,92 @@ export default function Header({
   const isWomen = profile?.gender === 'women';
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-[#0B0B0B]/90 backdrop-blur-md border-b border-[#2A2A2A] px-4 sm:px-6 py-3.5 transition-all">
-      <div className="max-w-4xl mx-auto flex items-center justify-between">
-        
+    <header
+      className="sticky top-0 z-50 w-full backdrop-blur-xl border-b px-3 sm:px-6 py-2.5 sm:py-3.5 transition-colors"
+      style={{
+        background: 'rgba(8, 9, 15, 0.82)',
+        borderColor: 'var(--border-subtle)'
+      }}
+    >
+      <div className="max-w-5xl mx-auto flex items-center justify-between gap-2 min-w-0">
         {/* Brand / Logo */}
-        <button 
+        <button
           onClick={() => onNavigate('hero')}
-          className="flex items-center gap-2.5 text-left group focus:outline-none cursor-pointer"
+          className="flex items-center gap-2 text-left group focus:outline-none cursor-pointer shrink-0"
         >
-          <div className="w-8 h-8 rounded-[8px] bg-[#141414] border border-[#2A2A2A] flex items-center justify-center group-hover:border-neutral-500 transition-colors">
-            <svg className="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <div
+            className="w-8 h-8 rounded-[10px] flex items-center justify-center transition-transform group-hover:scale-105 shrink-0"
+            style={{
+              background: 'var(--accent-gradient)',
+              boxShadow: '0 6px 18px -6px var(--accent-glow)'
+            }}
+          >
+            <svg
+              className="w-4 h-4 text-white"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.1"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
               <path d="M6 3h12l-1 6-2 1v11H9V10L7 9 6 3z" />
             </svg>
           </div>
-          <div>
+          <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className="font-extrabold text-sm sm:text-base tracking-tight text-white uppercase font-sans">
+              <span className="font-black text-sm sm:text-base tracking-tight text-white uppercase whitespace-nowrap">
                 FITID
               </span>
-              <span className="text-[9px] font-mono tracking-widest text-neutral-400 px-1.5 py-0.5 rounded bg-[#1A1A1A] border border-[#2A2A2A]">
+              <span
+                className="hidden sm:inline-block text-[9px] font-mono tracking-widest px-1.5 py-0.5 rounded font-semibold"
+                style={{
+                  background: 'var(--chip-active-bg)',
+                  border: '1px solid var(--chip-active-border)',
+                  color: 'var(--accent-1)'
+                }}
+              >
                 PRO
               </span>
             </div>
-            <p className="text-[10px] text-neutral-500 tracking-wider uppercase font-medium hidden sm:block">
+            <p className="text-[9px] tracking-wider uppercase font-medium hidden sm:block whitespace-nowrap" style={{ color: 'var(--text-muted)' }}>
               UNIVERSAL SIZE PROFILE
             </p>
           </div>
         </button>
 
-        {/* Center / Right controls */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          
+        {/* Right controls — carefully sized so NOTHING clips even at 360px width */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 shrink-0">
           {/* Gender pill toggle */}
           <button
             onClick={onSwitchGender}
             title="Switch Women / Men Section"
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#141414] border border-[#2A2A2A] hover:border-neutral-500 text-[11px] font-mono text-neutral-300 transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-full text-[10px] sm:text-[11px] font-mono font-semibold uppercase tracking-wide border transition-all cursor-pointer whitespace-nowrap"
+            style={{
+              background: 'var(--chip-active-bg)',
+              borderColor: 'var(--chip-active-border)',
+              color: 'var(--accent-1)'
+            }}
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
-            <span>{isWomen ? "WOMEN'S" : "MEN'S"}</span>
+            <span
+              className="w-1.5 h-1.5 rounded-full shrink-0"
+              style={{ backgroundColor: 'var(--accent-1)' }}
+            />
+            <span className="sm:hidden">{isWomen ? 'WMN' : 'MEN'}</span>
+            <span className="hidden sm:inline">{isWomen ? "WOMEN'S" : "MEN'S"}</span>
           </button>
 
-          {/* Status pill if profile saved */}
+          {/* Saved status pill on larger screens */}
           {hasProfile && (
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#141414] border border-[#2A2A2A] text-[11px] font-mono text-neutral-300"
+              className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold"
+              style={{
+                background: 'var(--accent-emerald-bg)',
+                border: '1px solid var(--accent-emerald-border)',
+                color: 'var(--accent-emerald)'
+              }}
             >
               <CheckAccentIcon className="w-3.5 h-3.5" />
               <span>SAVED</span>
@@ -69,52 +108,51 @@ export default function Header({
 
           {/* Quick Screen Nav Links */}
           {hasProfile && (
-            <div className="flex items-center bg-[#141414] p-0.5 rounded-[10px] border border-[#2A2A2A]">
-              <button
-                onClick={() => onNavigate('measure')}
-                className={`px-2.5 py-1 text-[11px] font-medium tracking-wider uppercase rounded-[8px] transition-all cursor-pointer ${
-                  currentScreen === 'measure'
-                    ? 'bg-white text-black font-semibold shadow-sm'
-                    : 'text-neutral-400 hover:text-white'
-                }`}
-              >
-                EDIT
-              </button>
-              <button
-                onClick={() => onNavigate('results')}
-                className={`px-2.5 py-1 text-[11px] font-medium tracking-wider uppercase rounded-[8px] transition-all cursor-pointer ${
-                  currentScreen === 'results'
-                    ? 'bg-white text-black font-semibold shadow-sm'
-                    : 'text-neutral-400 hover:text-white'
-                }`}
-              >
-                SIZES
-              </button>
-              <button
-                onClick={() => onNavigate('demo')}
-                className={`px-2.5 py-1 text-[11px] font-medium tracking-wider uppercase rounded-[8px] transition-all cursor-pointer ${
-                  currentScreen === 'demo'
-                    ? 'bg-white text-black font-semibold shadow-sm'
-                    : 'text-neutral-400 hover:text-white'
-                }`}
-              >
-                DEMO
-              </button>
-            </div>
+            <nav
+              aria-label="Primary navigation"
+              className="flex items-center p-0.5 rounded-[10px] border shrink-0"
+              style={{
+                background: 'var(--bg-elevated)',
+                borderColor: 'var(--border-subtle)'
+              }}
+            >
+              {[
+                { id: 'measure', label: 'EDIT' },
+                { id: 'results', label: 'SIZES' },
+                { id: 'demo', label: 'DEMO' }
+              ].map((item) => {
+                const active = currentScreen === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => onNavigate(item.id)}
+                    className={`px-2 sm:px-2.5 py-1 text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase rounded-[8px] transition-all cursor-pointer whitespace-nowrap ${
+                      active ? 'fitid-btn-primary text-white' : 'text-[#A5B4CC] hover:text-white'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </nav>
           )}
 
-          {/* Reset profile action button */}
+          {/* Reset button */}
           {hasProfile && (
             <button
               onClick={onReset}
               title="Reset profile"
-              className="w-8 h-8 rounded-[8px] bg-[#141414] border border-[#2A2A2A] text-neutral-400 hover:text-white hover:border-neutral-500 flex items-center justify-center transition-colors cursor-pointer"
+              aria-label="Reset profile"
+              className="w-7 h-7 sm:w-8 sm:h-8 rounded-[9px] border flex items-center justify-center text-[#A5B4CC] hover:text-white transition-all cursor-pointer shrink-0"
+              style={{
+                background: 'var(--bg-elevated)',
+                borderColor: 'var(--border-subtle)'
+              }}
             >
               <RotateCcw className="w-3.5 h-3.5" />
             </button>
           )}
         </div>
-
       </div>
     </header>
   );

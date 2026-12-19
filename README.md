@@ -11,7 +11,8 @@ FitID is a mobile-first web app built with **React, Vite, Tailwind CSS, and Fram
 
 ## ✨ Features
 
-- **Pure Dark Minimalist UI**: Near-black palette (`#0B0B0B`), elevated `#141414` cards, 1px subtle borders (`#2A2A2A`), and `12px` rounded corners.
+- **Adaptive Editorial Color Theme**: Velvet midnight backdrop (`#08090F`) with translucent glass cards and dynamic section palettes — **Velvet Rose & Royal Indigo** for Women's and **Midnight Sapphire & Arctic Cyan** for Men's — with emerald match-confidence accents.
+- **Mobile-First Vector Topology**: Interactive body silhouette that scrolls naturally on mobile (no sticky occlusion) and stays pinned beside the form on desktop, plus real `CM` ↔ `IN` unit conversion.
 - **Dedicated Women's & Men's Sections**:
   - **Women's Section**: Includes female anatomical silhouette with **Bust**, **Waist**, and **Hips** measurement guides, feminine presets, and dress/skirt support.
   - **Men's Section**: Includes male anatomical silhouette with **Chest**, **Waist**, and **Shoulder** guides.

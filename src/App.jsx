@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import confetti from 'canvas-confetti';
 import Header from './components/Header';
 import HeroScreen from './components/HeroScreen';
@@ -7,12 +7,12 @@ import MatchingEngineScreen from './components/MatchingEngineScreen';
 import ResultsScreen from './components/ResultsScreen';
 import ProductDemoScreen from './components/ProductDemoScreen';
 import ShareProfileModal from './components/ShareProfileModal';
-import { 
+import {
   DEFAULT_WOMEN_PROFILE,
-  DEFAULT_MEN_PROFILE, 
-  loadSavedProfile, 
-  saveProfile, 
-  matchAllBrands 
+  DEFAULT_MEN_PROFILE,
+  loadSavedProfile,
+  saveProfile,
+  matchAllBrands
 } from './utils/matchingEngine';
 
 export default function App() {
@@ -30,7 +30,11 @@ export default function App() {
 
   const [isShareOpen, setIsShareOpen] = useState(false);
 
-  // Compute matched brands dynamically from active profile
+  // Always jump cleanly to top when switching screens (especially vital on mobile)
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [currentScreen]);
+
   const matchedBrands = matchAllBrands(profile);
 
   const handleStartFromHero = () => {
@@ -48,19 +52,31 @@ export default function App() {
     const nextGender = profile.gender === 'women' ? 'men' : 'women';
     const nextProfile = nextGender === 'women' ? DEFAULT_WOMEN_PROFILE : DEFAULT_MEN_PROFILE;
     setProfile(nextProfile);
-    saveProfile(nextProfile);
+    if (hasSavedProfile) {
+      saveProfile(nextProfile);
+    }
+  };
+
+  const handleFormGenderChange = (nextGender) => {
+    setProfile((prev) => {
+      if (prev.gender === nextGender) return prev;
+      return nextGender === 'women' ? DEFAULT_WOMEN_PROFILE : DEFAULT_MEN_PROFILE;
+    });
   };
 
   const handleEngineComplete = () => {
     setCurrentScreen('results');
     try {
       confetti({
-        particleCount: 40,
-        spread: 60,
+        particleCount: 55,
+        spread: 68,
         origin: { y: 0.6 },
-        colors: ['#FFFFFF', '#A3A3A3', '#525252', '#10B981']
+        colors:
+          profile.gender === 'women'
+            ? ['#F472B6', '#A78BFA', '#818CF8', '#34D399', '#FFFFFF']
+            : ['#38BDF8', '#6366F1', '#818CF8', '#34D399', '#FFFFFF']
       });
-    } catch (e) {
+    } catch {
       // Ignore if confetti blocked
     }
   };
@@ -75,10 +91,12 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0B0B] text-neutral-100 flex flex-col font-sans selection:bg-neutral-800 selection:text-white">
-      
+    <div
+      data-section={profile.gender || 'women'}
+      className="fitid-canvas text-[#F8FAFC] flex flex-col font-sans"
+    >
       {/* Universal Top Header */}
-      <Header 
+      <Header
         currentScreen={currentScreen}
         onNavigate={(screen) => setCurrentScreen(screen)}
         hasProfile={hasSavedProfile}
@@ -90,29 +108,33 @@ export default function App() {
       {/* Main Screen Content */}
       <main className="flex-1">
         {currentScreen === 'hero' && (
-          <HeroScreen 
+          <HeroScreen
+            profile={profile}
             onStart={handleStartFromHero}
             hasSavedProfile={hasSavedProfile}
             onQuickDemo={() => setCurrentScreen('results')}
+            onSwitchGender={handleSwitchGender}
           />
         )}
 
         {currentScreen === 'measure' && (
-          <MeasurementForm 
+          <MeasurementForm
+            key={`measure-${profile.gender}`}
             initialProfile={profile}
             onSubmit={handleFormSubmit}
+            onGenderChange={handleFormGenderChange}
           />
         )}
 
         {currentScreen === 'engine' && (
-          <MatchingEngineScreen 
+          <MatchingEngineScreen
             profile={profile}
             onComplete={handleEngineComplete}
           />
         )}
 
         {currentScreen === 'results' && (
-          <ResultsScreen 
+          <ResultsScreen
             profile={profile}
             matchedBrands={matchedBrands}
             onEditProfile={() => setCurrentScreen('measure')}
@@ -123,7 +145,8 @@ export default function App() {
         )}
 
         {currentScreen === 'demo' && (
-          <ProductDemoScreen 
+          <ProductDemoScreen
+            key={`demo-${profile.gender}`}
             profile={profile}
             onBackToResults={() => setCurrentScreen('results')}
             onEditProfile={() => setCurrentScreen('measure')}
@@ -132,33 +155,39 @@ export default function App() {
       </main>
 
       {/* Share / Export Modal */}
-      <ShareProfileModal 
+      <ShareProfileModal
         isOpen={isShareOpen}
         onClose={() => setIsShareOpen(false)}
         profile={profile}
         matchedBrands={matchedBrands}
       />
 
-      {/* Minimal Monochrome Footer */}
-      <footer className="border-t border-[#2A2A2A] py-6 px-4 sm:px-6 text-center text-neutral-400 text-xs font-mono tracking-wider bg-[#0B0B0B]">
-        <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      {/* Minimal Tinted Footer */}
+      <footer
+        className="border-t py-6 px-4 sm:px-6 text-center text-xs font-mono tracking-wider"
+        style={{
+          borderColor: 'var(--border-subtle)',
+          background: 'rgba(8, 9, 15, 0.72)',
+          color: 'var(--text-muted)'
+        }}
+      >
+        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2.5">
           <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
-            <span className="text-neutral-400 font-bold uppercase text-[11px]">
+            <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: 'var(--accent-emerald)' }} />
+            <span className="font-bold uppercase text-[11px]" style={{ color: 'var(--text-secondary)' }}>
               FITID UNIVERSAL ENGINE • WOMEN &amp; MEN
             </span>
           </div>
 
-          <div className="text-[11px] text-neutral-400">
-            ZARA • MANGO • H&amp;M • UNIQLO • LEVI'S • URBANIC • ASOS • BEWAKOOF • SNITCH
+          <div className="text-[10px] sm:text-[11px]">
+            ZARA • MANGO • H&amp;M • UNIQLO • LEVI&apos;S • URBANIC • ASOS • BEWAKOOF • SNITCH
           </div>
 
-          <div className="text-[11px] text-neutral-400">
+          <div className="text-[10px] sm:text-[11px]" style={{ color: 'var(--accent-1)' }}>
             OFFICIAL BRAND DATASETS
           </div>
         </div>
       </footer>
-
     </div>
   );
 }

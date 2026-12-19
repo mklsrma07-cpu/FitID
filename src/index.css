@@ -1,36 +1,163 @@
 @import "tailwindcss";
 
+@theme {
+  --breakpoint-xs: 400px;
+}
+
 @layer base {
-  :root {
-    --bg-primary: #0B0B0B;
-    --card-bg: #141414;
-    --border-color: #2A2A2A;
-    --accent-green: #10B981;
+  :root,
+  [data-section="women"] {
+    --bg-primary: #08090F;
+    --bg-elevated: rgba(19, 21, 35, 0.82);
+    --bg-elevated-solid: #131523;
+    --bg-inset: rgba(10, 12, 22, 0.86);
+    --border-subtle: rgba(196, 181, 253, 0.14);
+    --border-strong: rgba(244, 114, 182, 0.45);
+    --text-primary: #F8FAFC;
+    --text-secondary: #A5B4CC;
+    --text-muted: #7C8CA8;
+    --accent-1: #F472B6; /* Luminous Rose */
+    --accent-2: #A78BFA; /* Soft Violet */
+    --accent-3: #818CF8; /* Royal Indigo */
+    --accent-gradient: linear-gradient(135deg, #EC4899 0%, #8B5CF6 55%, #6366F1 100%);
+    --accent-gradient-soft: linear-gradient(135deg, rgba(236, 72, 153, 0.18) 0%, rgba(139, 92, 246, 0.18) 100%);
+    --accent-glow: rgba(236, 72, 153, 0.24);
+    --accent-glow-2: rgba(139, 92, 246, 0.22);
+    --accent-emerald: #34D399;
+    --accent-emerald-bg: rgba(52, 211, 153, 0.14);
+    --accent-emerald-border: rgba(52, 211, 153, 0.35);
+    --body-aura-1: rgba(244, 114, 182, 0.16);
+    --body-aura-2: rgba(129, 140, 248, 0.14);
+    --body-aura-3: rgba(56, 189, 248, 0.08);
+    --figure-fill-top: #1E1930;
+    --figure-fill-bottom: #111322;
+    --figure-stroke-idle: #6B6F99;
+    --chip-active-bg: rgba(244, 114, 182, 0.16);
+    --chip-active-border: rgba(244, 114, 182, 0.5);
   }
 
+  [data-section="men"] {
+    --border-subtle: rgba(125, 211, 252, 0.14);
+    --border-strong: rgba(56, 189, 248, 0.48);
+    --accent-1: #38BDF8; /* Arctic Cyan */
+    --accent-2: #6366F1; /* Electric Indigo */
+    --accent-3: #818CF8; /* Periwinkle */
+    --accent-gradient: linear-gradient(135deg, #0EA5E9 0%, #4F46E5 58%, #7C3AED 100%);
+    --accent-gradient-soft: linear-gradient(135deg, rgba(14, 165, 233, 0.18) 0%, rgba(79, 70, 229, 0.18) 100%);
+    --accent-glow: rgba(14, 165, 233, 0.24);
+    --accent-glow-2: rgba(99, 102, 241, 0.22);
+    --body-aura-1: rgba(56, 189, 248, 0.16);
+    --body-aura-2: rgba(99, 102, 241, 0.14);
+    --body-aura-3: rgba(45, 212, 191, 0.08);
+    --figure-fill-top: #142236;
+    --figure-fill-bottom: #0F1422;
+    --figure-stroke-idle: #5E7B9E;
+    --chip-active-bg: rgba(56, 189, 248, 0.16);
+    --chip-active-border: rgba(56, 189, 248, 0.5);
+  }
+
+  html,
   body {
-    background-color: #0B0B0B;
-    color: #F3F4F6;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     letter-spacing: -0.01em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
+    /* Use clip (NOT hidden) so position: sticky works cleanly on desktop without trapping scroll on mobile */
+    overflow-x: clip;
+  }
+
+  /* Subtle tactile number inputs without harsh spinners */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
   }
 }
 
-/* Custom scrollbar for dark UI */
+/* Rich ambient backdrop */
+.fitid-canvas {
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  background-image:
+    radial-gradient(ellipse 65% 45% at 15% 0%, var(--body-aura-1) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 45% at 88% 10%, var(--body-aura-2) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 50% 95%, var(--body-aura-3) 0%, transparent 65%);
+}
+
+/* Glass card surface */
+.fitid-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 12px 36px -18px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+.fitid-inset {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Signature gradient button */
+.fitid-btn-primary {
+  background: var(--accent-gradient);
+  color: #FFFFFF;
+  box-shadow:
+    0 10px 28px -8px var(--accent-glow),
+    0 4px 12px -4px var(--accent-glow-2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 150ms ease, box-shadow 200ms ease, filter 200ms ease;
+}
+.fitid-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow:
+    0 14px 34px -8px var(--accent-glow),
+    0 6px 16px -4px var(--accent-glow-2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+.fitid-btn-primary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+/* Gradient headline text */
+.fitid-gradient-text {
+  background: linear-gradient(120deg, var(--accent-1) 0%, var(--accent-2) 55%, var(--accent-3) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle accent highlight border for active input / badge */
+.fitid-active-ring {
+  border-color: var(--border-strong);
+  box-shadow: 0 0 0 1px var(--chip-active-border), 0 8px 26px -10px var(--accent-glow);
+}
+
+/* Custom scrollbar matching the rich midnight theme */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0B0B0B;
+  background: #08090F;
 }
 ::-webkit-scrollbar-thumb {
-  background: #262626;
+  background: rgba(148, 163, 184, 0.25);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #404040;
+  background: rgba(167, 139, 250, 0.45);
+}
+
+::selection {
+  background: var(--accent-2);
+  color: #08090F;
 }
